@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Проект каркасного дома — S-TROYA</title>
+<meta name="description" content="Проект каркасного дома от S-TROYA: планировка, характеристики, стоимость, ипотека. Адаптируем под ваш участок." />
+<meta name="theme-color" content="#12301F" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B3A2A'/%3E%3Cpath d='M8 16 L16 9 L24 16 V24 H8 Z' fill='none' stroke='%23C9A063' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="stylesheet" href="assets/css/sections.css" />
+</head>
+<body>
+<a href="#main" class="skip">Перейти к содержимому</a>
+
+<main id="main">
+  <section class="page-hero" style="padding-bottom:0">
+    <div class="container">
+      <nav class="breadcrumb" id="pd-crumb"></nav>
+      <div class="eyebrow" id="pd-style" style="display:inline-flex">Скандинавский</div>
+      <h1 class="h-1" id="pd-name" style="margin-top:16px">Проект</h1>
+      <p class="lead" id="pd-short" style="max-width:640px;margin-top:16px"></p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:clamp(28px,4vw,44px)">
+    <div class="container pd-hero">
+      <!-- Gallery -->
+      <div class="pd-gallery" data-reveal>
+        <div class="pd-main-img" id="pd-main"></div>
+        <div class="pd-thumbs" id="pd-thumbs"></div>
+      </div>
+
+      <!-- Price / actions -->
+      <div class="pd-sticky" data-reveal="right">
+        <div class="pd-price-card">
+          <div class="muted" style="font-size:.82rem">Стоимость тёплого контура</div>
+          <div class="pd-price" id="pd-price">от —</div>
+          <div class="muted" id="pd-monthly" style="margin-top:6px;font-size:.9rem"></div>
+          <div class="pd-banks">
+            <span class="pd-bank">СБЕР</span><span class="pd-bank">ВТБ</span><span class="pd-bank">Альфа-Банк</span><span class="pd-bank">ДОМ.РФ</span>
+          </div>
+          <div class="divider" style="margin:22px 0"></div>
+          <button class="btn btn--block" data-lead-project>Получить консультацию</button>
+          <a class="btn btn--accent btn--block" style="margin-top:10px" href="tour.html">3D-экскурсия по дому
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>
+          </a>
+          <button class="btn btn--ghost btn--block" style="margin-top:10px" data-open-lead="Скачать КП по проекту">Скачать КП (PDF)</button>
+          <div style="margin-top:20px;padding:16px;background:var(--bone-2);border-radius:12px">
+            <div style="font-weight:700;font-size:.92rem">Хотите изменить проект?</div>
+            <p class="muted" style="font-size:.84rem;margin-top:4px">Зеркалим планировку, меняем метраж, добавляем этаж или террасу.</p>
+            <button class="link-arrow" style="margin-top:10px;border:none;padding:0" data-open-lead="Изменить проект под себя">Да, хочу поменять
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spec grid -->
+  <section class="section--tight" style="padding-block:20px">
+    <div class="container">
+      <div class="pd-spec-grid" id="pd-specs" data-reveal></div>
+    </div>
+  </section>
+
+  <!-- Description + rooms -->
+  <section class="section">
+    <div class="container grid" style="grid-template-columns:1.2fr .8fr;gap:clamp(28px,4vw,56px);align-items:start">
+      <div data-reveal>
+        <div class="eyebrow">О проекте</div>
+        <div class="prose" id="pd-desc" style="margin-top:18px"></div>
+
+        <div id="pd-features-block" style="margin-top:30px">
+          <h3 class="h-3" style="margin-bottom:16px">Что входит в проект</h3>
+          <ul class="prose" id="pd-features" style="display:grid;gap:10px"></ul>
+        </div>
+      </div>
+
+      <aside id="pd-rooms-block" data-reveal="right">
+        <div class="pd-price-card">
+          <div class="eyebrow">Планировка</div>
+          <h3 class="h-3" style="margin:12px 0 8px">Состав помещений</h3>
+          <ul class="rooms-list" id="pd-rooms"></ul>
+          <p class="muted" style="font-size:.8rem;margin-top:14px">Планировку можно адаптировать под ваш образ жизни.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Комплектации CTA -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:14px" data-reveal>
+        <div class="tech-card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v4H4zM4 12h16v8H4z"/></svg></div><h3>3 комплектации</h3><p>Тёплый контур, стандарт и «под ключ». Сравните составы и цены.</p><a href="calculator.html" class="link-arrow" style="margin-top:12px">Смотреть комплектации <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="tech-card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M7 7h7a3 3 0 0 1 0 6H8"/></svg></div><h3>Ипотека и маткапитал</h3><p>Помогаем оформить в ипотеку от 6%, принимаем материнский капитал и рассрочку.</p><a href="calculator.html" class="link-arrow" style="margin-top:12px">Рассчитать платёж <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="tech-card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 17l-5.5 2.8 1-6.3L3 8.9 9 8z"/></svg></div><h3>Подарок к договору</h3><p>Заводская покраска, умный дом, ландшафт или усиленный фундамент — на выбор.</p><a href="index.html#process" class="link-arrow" style="margin-top:12px">Условия <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Similar -->
+  <section class="section">
+    <div class="container">
+      <div class="split-head">
+        <div class="section-head" style="margin-bottom:0"><div class="eyebrow" data-reveal>Похожие</div><h2 class="h-2" data-reveal style="--d:80ms">Смотрите также</h2></div>
+        <a class="btn btn--ghost" href="catalog.html" data-reveal>Весь каталог</a>
+      </div>
+      <div class="projects-grid" id="pd-similar"></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/includes.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/placeholders.js"></script>
+<script src="assets/js/cards.js"></script>
+<script src="assets/js/project.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

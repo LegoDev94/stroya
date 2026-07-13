@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Калькулятор стоимости каркасного дома — S-TROYA</title>
+<meta name="description" content="Рассчитайте стоимость каркасного дома онлайн: площадь, комплектация, опции, энергоэффективность, ипотека. Скачайте детальное КП в PDF." />
+<meta name="theme-color" content="#12301F" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B3A2A'/%3E%3Cpath d='M8 16 L16 9 L24 16 V24 H8 Z' fill='none' stroke='%23C9A063' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="stylesheet" href="assets/css/sections.css" />
+</head>
+<body>
+<a href="#main" class="skip">Перейти к содержимому</a>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="index.html">Главная</a> / <span>Калькулятор</span></nav>
+      <div class="eyebrow" data-reveal>Калькулятор стоимости</div>
+      <h1 class="h-1" data-reveal style="--d:80ms">Посчитайте свой дом за минуту</h1>
+      <p class="lead" style="max-width:660px;margin-top:20px" data-reveal style="--d:160ms">Прозрачный расчёт по простым формулам: базовая ставка на комплектацию плюс доплаты за опции. Меняйте параметры — цена, энергоэффективность и ипотечный платёж пересчитываются мгновенно. Результат можно скачать детальным КП в PDF.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="container">
+      <div class="calc-wrap" data-calculator data-reveal>
+        <div class="calc-panel">
+          <div class="calc-block">
+            <div class="calc-label"><span>Площадь дома</span><span class="cv" data-out="area">120 м²</span></div>
+            <input type="range" id="calc-area" min="30" max="250" step="1" value="120" />
+            <div class="range-scale"><span>30 м²</span><span>250 м²</span></div>
+          </div>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
+            <div class="field"><label for="calc-floors">Этажность</label>
+              <select class="select" id="calc-floors"><option>Одноэтажный</option><option>С мансардой</option><option>Двухэтажный</option></select></div>
+            <div class="field"><label for="calc-foundation">Тип фундамента</label>
+              <select class="select" id="calc-foundation"><option>Свайно-ростверковый</option><option>Ленточный</option><option>Плита УШП</option></select></div>
+          </div>
+          <div class="calc-block" style="margin-top:28px">
+            <div class="calc-label"><span>Комплектация</span></div>
+            <div class="comp-grid">
+              <button class="comp-opt active" data-comp="Базовая"><div class="t">Базовая</div><div class="s">Тёплый контур, черновая</div></button>
+              <button class="comp-opt" data-comp="Комфорт"><div class="t">Комфорт</div><div class="s">Чистовая + инженерия</div></button>
+              <button class="comp-opt" data-comp="Под ключ"><div class="t">Под ключ</div><div class="s">Полная отделка</div></button>
+              <button class="comp-opt" data-comp="Премиум"><div class="t">Премиум</div><div class="s">Дизайн + умный дом</div></button>
+            </div>
+          </div>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:8px">
+            <div class="calc-block" style="margin:0">
+              <div class="calc-label"><span>Удалённость от МКАД</span><span class="cv" data-out="distance">30 км</span></div>
+              <input type="range" id="calc-distance" min="0" max="150" step="5" value="30" />
+              <div class="range-scale"><span>0 км</span><span>150 км</span></div>
+            </div>
+            <div class="field" style="align-self:end"><label for="calc-terrace">Терраса / балкон</label>
+              <select class="select" id="calc-terrace"><option value="0">Без террасы</option><option value="8">Терраса 8 м²</option><option value="14">Терраса 14 м²</option><option value="24">Терраса 24 м²</option></select></div>
+          </div>
+          <div class="calc-block" style="margin-top:28px">
+            <div class="calc-label"><span>Опции и сопровождение</span></div>
+            <div class="opt-list">
+              <label class="opt-item">Заводская покраска обшивки <input type="checkbox" data-opt="Заводская покраска обшивки" /><span class="op">+1 400 ₽/м²</span></label>
+              <label class="opt-item">Умный дом (Яндекс Алиса) <input type="checkbox" data-opt="Умный дом (Яндекс Алиса)" /><span class="op">+140 000 ₽</span></label>
+              <label class="opt-item">Ландшафтный дизайн (до 6 сот.) <input type="checkbox" data-opt="Ландшафтный дизайн (до 6 сот.)" /><span class="op">+90 000 ₽</span></label>
+              <label class="opt-item">Технадзор и сопровождение <input type="checkbox" data-opt="Сопровождение строительства" /><span class="op">+4%</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div class="rl">Ориентировочная стоимость</div>
+          <div class="calc-total" data-out="total">6 592 000 ₽</div>
+          <div class="calc-sub" data-out="sub">При площади 120 м², комплектация «Базовая»</div>
+          <div class="calc-lines" data-lines></div>
+          <div class="calc-energy">
+            <div class="energy-badge" data-out="energyClass" style="background:#7FB93D">B</div>
+            <div><div style="font-weight:700;font-size:.9rem">Энергоэффективность</div><div style="font-size:.82rem;color:var(--sage-200)" data-out="energyKwh">110 кВт·ч/м²·год</div></div>
+          </div>
+          <div class="calc-mortgage" data-out="mortgage"></div>
+          <button class="btn btn--accent btn--block" data-download-kp>Скачать детальный расчёт (PDF)</button>
+          <button class="btn btn--ghost btn--block" style="margin-top:10px" data-open-lead="Точный расчёт от инженера">Получить точный расчёт бесплатно</button>
+          <p class="calc-note">Не нашли подходящий проект? <a href="#" data-open-lead="Отправить эскиз" style="color:var(--brass-2);text-decoration:underline">Отправьте свой эскиз</a>. Расчёт ориентировочный, не является публичной офертой.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Комплектации -->
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <div class="eyebrow eyebrow--center">Что входит</div>
+        <h2 class="h-1" style="margin-top:18px">Сравнение комплектаций</h2>
+        <p class="lead" style="max-width:620px;margin:20px auto 0">От тёплого контура до дома «под ключ» с умными сценариями. Выберите объём — остальное берём на себя.</p>
+      </div>
+      <div class="cmp-table-wrap" data-reveal>
+        <table class="cmp-table" id="cmp-table"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Финансовые инструменты -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">Финансовые инструменты</div>
+        <h2 class="h-1" style="margin-top:18px">Постройте дом на выгодных условиях</h2>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:16px">
+        <div class="tech-card" data-reveal><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg></div><h3>Ипотека от 6%</h3><p>Семейная и льготная ИЖС-ипотека. СБЕР, ВТБ, Альфа-Банк, ДОМ.РФ. Поможем собрать документы.</p></div>
+        <div class="tech-card" data-reveal style="--d:80ms"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M7 7h7a3 3 0 0 1 0 6H8"/></svg></div><h3>Материнский капитал</h3><p>Принимаем маткапитал в счёт оплаты строительства с оформлением по закону.</p></div>
+        <div class="tech-card" data-reveal style="--d:160ms"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></div><h3>Рассрочка</h3><p>Беспроцентная рассрочка платежей по этапам строительства.</p></div>
+        <div class="tech-card" data-reveal style="--d:240ms"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h5a2 2 0 0 1 0 4H9"/></svg></div><h3>Наличный расчёт</h3><p>Фиксированная цена в договоре и скидка при оплате наличными.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--tight" style="background:var(--bone-2)">
+    <div class="container" style="max-width:900px">
+      <div class="section-head center" data-reveal>
+        <div class="eyebrow eyebrow--center">Вопросы</div>
+        <h2 class="h-1" style="margin-top:18px">Частые вопросы о расчёте</h2>
+      </div>
+      <div data-reveal>
+        <div class="faq-item"><button class="faq-q">Как считается энергоэффективность?<span class="pm"></span></button><div class="faq-a"><div class="faq-a-inner">Оцениваем удельное годовое теплопотребление (кВт·ч/м²·год) по составу «пирога» стены, качеству утепления и остекления, выбранной комплектации. Класс присваивается по шкале A–D. Значения в калькуляторе ориентировочные; точный теплотехнический расчёт выполняется по проекту и подтверждается тепловизором на приёмке.</div></div></div>
+        <div class="faq-item"><button class="faq-q">Расчёт — это окончательная цена?<span class="pm"></span></button><div class="faq-a"><div class="faq-a-inner">Нет, калькулятор даёт ориентировочную стоимость и не является публичной офертой (ст. 437 ГК РФ). Финальная цена фиксируется в договоре после выезда инженера на участок и не меняется в процессе строительства.</div></div></div>
+        <div class="faq-item"><button class="faq-q">Что входит в «доставку и логистику»?<span class="pm"></span></button><div class="faq-a"><div class="faq-a-inner">Транспортировка домокомплекта и материалов, работа техники и командировочные бригады. Стоимость зависит от удалённости участка от МКАД — вы видите её отдельной строкой в расчёте.</div></div></div>
+        <div class="faq-item"><button class="faq-q">Можно построить в ипотеку?<span class="pm"></span></button><div class="faq-a"><div class="faq-a-inner">Да. Мы аккредитованы в крупнейших банках и работаем с ИЖС-ипотекой от 6%. В расчёте показан ориентировочный ежемесячный платёж при первоначальном взносе 20% на срок 20 лет.</div></div></div>
+        <div class="faq-item"><button class="faq-q">Не нашёл подходящий проект — что делать?<span class="pm"></span></button><div class="faq-a"><div class="faq-a-inner">Отправьте свой эскиз или референс — архитектор подготовит индивидуальный проект и точный расчёт под ваш участок и бюджет.</div></div></div>
+      </div>
+      <div class="center" style="margin-top:36px" data-reveal>
+        <button class="btn" data-open-lead="Отправить эскиз">Отправить свой эскиз</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/includes.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/placeholders.js"></script>
+<script src="assets/js/calculator.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // build комплектации comparison table
+  document.addEventListener("DOMContentLoaded", function () {
+    var T = window.COMPLECTATION_TABLE; if (!T) return;
+    var yes = '<span class="cmp-yes">✓</span>', no = '<span class="cmp-no">—</span>';
+    var head = '<thead><tr><th>Что входит</th>' + T.columns.map(function (c) {
+      return '<th class="' + (c.featured ? 'featured' : '') + '"><span class="tag">' + c.tag + '</span><div style="font-family:var(--font-display);font-size:1.3rem;margin-top:4px">' + c.key + '</div><span class="price">' + c.price + '</span></th>';
+    }).join("") + '</tr></thead>';
+    var body = "<tbody>";
+    T.rows.forEach(function (g) {
+      body += '<tr class="cmp-group"><td colspan="5">' + g.g + '</td></tr>';
+      g.items.forEach(function (it) {
+        body += "<tr><td>" + it[0] + "</td>" + it.slice(1).map(function (v) { return "<td>" + (v ? yes : no) + "</td>"; }).join("") + "</tr>";
+      });
+    });
+    body += '<tr><td></td>' + T.columns.map(function () { return '<td><button class="btn btn--sm" data-open-lead="Расчёт по комплектации">Выбрать</button></td>'; }).join("") + "</tr>";
+    body += "</tbody>";
+    document.getElementById("cmp-table").innerHTML = head + body;
+    document.querySelectorAll('#cmp-table [data-open-lead]').forEach(function (b) { b.addEventListener("click", function () { window.openLead(b.dataset.openLead); }); });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Каталог проектов каркасных домов — S-TROYA</title>
+<meta name="description" content="Более 40 готовых проектов каркасных домов от 30 до 170 м². Фильтр по стилю, бюджету и составу семьи. Скандинавские, финские дома, барнхаусы, проекты для бизнеса." />
+<meta name="theme-color" content="#12301F" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B3A2A'/%3E%3Cpath d='M8 16 L16 9 L24 16 V24 H8 Z' fill='none' stroke='%23C9A063' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="stylesheet" href="assets/css/sections.css" />
+</head>
+<body>
+<a href="#main" class="skip">Перейти к содержимому</a>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="index.html">Главная</a> / <span>Каталог</span></nav>
+      <div class="eyebrow" data-reveal>Каталог проектов</div>
+      <h1 class="h-1" data-reveal style="--d:80ms">Найдите свой дом</h1>
+      <p class="lead" style="max-width:640px;margin-top:20px" data-reveal style="--d:160ms">Более 40 готовых проектов от 30 до 170 м². Каждый адаптируется под ваш участок. Строим дома для жизни, а также для коттеджных посёлков, глэмпингов и бизнеса.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:clamp(30px,4vw,50px)">
+    <div class="container catalog-layout">
+      <!-- Filters -->
+      <aside class="filter-bar" aria-label="Фильтры">
+        <div class="filter-group">
+          <span class="flabel">Поиск</span>
+          <input class="input" id="catalog-search" type="search" placeholder="Название или стиль" />
+        </div>
+        <div class="filter-group">
+          <span class="flabel">Для кого · ЦА</span>
+          <div class="filter-chips" id="f-segment"></div>
+        </div>
+        <div class="filter-group">
+          <span class="flabel">Стиль</span>
+          <div class="filter-chips" id="f-style"></div>
+        </div>
+        <div class="filter-group">
+          <span class="flabel">Бюджет</span>
+          <div class="filter-chips" id="f-budget"></div>
+        </div>
+        <div class="filter-foot">
+          <span class="filter-count" id="catalog-count">Найдено <b>—</b></span>
+          <button class="link-arrow" id="filter-reset" style="border:none">Сбросить</button>
+        </div>
+      </aside>
+
+      <!-- Results -->
+      <div>
+        <div class="row wrap" style="justify-content:space-between;gap:14px;margin-bottom:24px">
+          <p class="muted" style="font-size:.9rem">Не нашли подходящий? <a href="#" data-open-lead="Индивидуальный проект / эскиз" style="color:var(--forest-700);text-decoration:underline;font-weight:600">Отправьте эскиз</a> — спроектируем индивидуально.</p>
+          <div class="field" style="flex-direction:row;align-items:center;gap:10px">
+            <label for="catalog-sort" style="white-space:nowrap">Сортировка</label>
+            <select class="select sort-select" id="catalog-sort">
+              <option value="popular">Популярные</option>
+              <option value="cheap">Сначала дешевле</option>
+              <option value="expensive">Сначала дороже</option>
+              <option value="area_up">Площадь ↑</option>
+              <option value="area_down">Площадь ↓</option>
+            </select>
+          </div>
+        </div>
+        <div class="projects-grid" id="catalog-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band" data-reveal>
+        <div class="grid" style="grid-template-columns:1.3fr .7fr;gap:40px;align-items:center">
+          <div>
+            <div class="eyebrow" style="color:var(--brass-2)">Бизнес и посёлки</div>
+            <h2 class="h-2" style="color:var(--bone);margin:16px 0">Строим для коттеджных посёлков, глэмпингов и туризма</h2>
+            <p class="lead" style="color:var(--sage-200)">Серийное производство, единый архитектурный стиль, гибкие условия для застройщиков и владельцев баз отдыха.</p>
+          </div>
+          <div class="stack gap-md">
+            <button class="btn btn--accent btn--block" data-open-lead="Проект для бизнеса">Обсудить проект для бизнеса</button>
+            <a class="btn btn--light btn--block" href="calculator.html">Рассчитать стоимость</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/includes.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/placeholders.js"></script>
+<script src="assets/js/cards.js"></script>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

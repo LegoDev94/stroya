@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3D-экскурсия по дому — S-TROYA</title>
+<meta name="description" content="Виртуальная 3D-экскурсия по каркасному дому S-TROYA. Прогуляйтесь по комнатам онлайн: гостиная, кухня, спальня, терраса. Интерактивный тур прямо в браузере." />
+<meta name="theme-color" content="#12301F" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B3A2A'/%3E%3Cpath d='M8 16 L16 9 L24 16 V24 H8 Z' fill='none' stroke='%23C9A063' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="stylesheet" href="assets/css/sections.css" />
+<style>
+  #tour-wrap { position: relative; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg); background: #111; height: clamp(440px, 72vh, 780px); }
+  #tour-stage { position: absolute; inset: 0; cursor: grab; }
+  #tour-stage canvas { display: block; width: 100% !important; height: 100% !important; }
+  .tour-ui { position: absolute; inset: 0; pointer-events: none; }
+  .tour-ui > * { pointer-events: auto; }
+  #tour-rooms { position: absolute; left: 16px; top: 16px; display: flex; flex-wrap: wrap; gap: 8px; max-width: 70%; }
+  .tour-room { padding: .55em 1em; border-radius: 100px; background: rgba(14,35,24,.55); backdrop-filter: blur(8px); color: #fff; font-size: .82rem; font-weight: 600; border: 1px solid rgba(255,255,255,.16); transition: all .3s; }
+  .tour-room:hover { background: rgba(180,137,76,.85); }
+  .tour-room.active { background: var(--brass); color: #1c1206; border-color: transparent; }
+  .tour-top-right { position: absolute; right: 16px; top: 16px; display: flex; gap: 8px; }
+  .tour-btn { display: inline-flex; align-items: center; gap: .5em; padding: .6em 1em; border-radius: 100px; background: rgba(14,35,24,.55); backdrop-filter: blur(8px); color: #fff; font-size: .82rem; font-weight: 600; border: 1px solid rgba(255,255,255,.16); transition: all .3s; }
+  .tour-btn:hover { background: rgba(255,255,255,.16); }
+  .tour-btn.on { background: var(--brass); color: #1c1206; border-color: transparent; }
+  .tour-btn svg { width: 16px; height: 16px; }
+  .tour-hint { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 16px; align-items: center; padding: .5em 1.1em; border-radius: 100px; background: rgba(14,35,24,.5); backdrop-filter: blur(8px); color: #eee; font-size: .78rem; white-space: nowrap; }
+  .tour-hint b { color: var(--brass-2); }
+  .tour-dpad { position: absolute; right: 18px; bottom: 18px; display: grid; grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(2, 42px); gap: 6px; }
+  .tour-dpad button { border-radius: 12px; background: rgba(14,35,24,.55); backdrop-filter: blur(8px); color: #fff; border: 1px solid rgba(255,255,255,.16); display: grid; place-items: center; font-size: 1.1rem; user-select: none; -webkit-user-select: none; }
+  .tour-dpad button:active { background: var(--brass); color: #1c1206; }
+  .tour-dpad .up { grid-column: 2; grid-row: 1; } .tour-dpad .left { grid-column: 1; grid-row: 2; }
+  .tour-dpad .down { grid-column: 2; grid-row: 2; } .tour-dpad .right { grid-column: 3; grid-row: 2; }
+  #tour-loading { position: absolute; inset: 0; display: grid; place-items: center; background: var(--forest-900); color: var(--bone); z-index: 5; transition: opacity .6s; }
+  #tour-loading.hidden { opacity: 0; visibility: hidden; }
+  .tour-spinner { width: 48px; height: 48px; border: 3px solid rgba(255,255,255,.2); border-top-color: var(--brass); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 18px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 640px) { #tour-rooms { max-width: calc(100% - 32px); } .tour-hint { display: none; } }
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Перейти к содержимому</a>
+
+<main id="main">
+  <section class="page-hero" style="padding-bottom:clamp(20px,3vw,32px)">
+    <div class="container">
+      <nav class="breadcrumb"><a href="index.html">Главная</a> / <span>3D-экскурсия</span></nav>
+      <div class="row wrap gap-md" style="align-items:flex-end;justify-content:space-between">
+        <div>
+          <div class="eyebrow" data-reveal>Виртуальный тур · WebGL</div>
+          <h1 class="h-1" data-reveal style="--d:80ms">3D-экскурсия по дому</h1>
+          <p class="lead" style="max-width:620px;margin-top:16px" data-reveal style="--d:160ms">Прогуляйтесь по дому онлайн, не выходя из дома. Осмотрите гостиную, кухню, спальню и террасу — оцените планировку и объём до начала стройки.</p>
+        </div>
+        <a class="btn btn--ghost" href="catalog.html" data-reveal>Выбрать проект для тура</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div id="tour-wrap" data-reveal>
+        <div id="tour-stage"></div>
+        <div class="tour-ui">
+          <div id="tour-rooms"></div>
+          <div class="tour-top-right">
+            <button class="tour-btn" id="tour-auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9V3z"/></svg><span>Авто-тур</span></button>
+            <button class="tour-btn" id="tour-fs" aria-label="На весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+          <div class="tour-hint"><span>🖱 <b>Тяните</b> — осмотреться</span><span>⌨ <b>WASD</b> — идти</span><span>◉ <b>Точки</b> — переход</span></div>
+          <div class="tour-dpad">
+            <button class="up" data-move="f" aria-label="Вперёд">▲</button>
+            <button class="left" data-move="l" aria-label="Влево">◀</button>
+            <button class="down" data-move="b" aria-label="Назад">▼</button>
+            <button class="right" data-move="r" aria-label="Вправо">▶</button>
+          </div>
+        </div>
+        <div id="tour-loading"><div style="text-align:center"><div class="tour-spinner"></div>Загружаем 3D-дом…</div></div>
+      </div>
+      <p class="muted center" style="font-size:.82rem;margin-top:16px">Демо-интерьер сгенерирован процедурно. Для вашего проекта загрузим реальную 3D-модель или 360°-панорамы построенного дома.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="background:var(--bone-2)">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <div class="eyebrow eyebrow--center">Зачем это вам</div>
+        <h2 class="h-1" style="margin-top:18px">Увидеть дом до того, как он построен</h2>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card" data-reveal><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Оцените планировку</h3><p>Пройдите по комнатам и почувствуйте реальные пропорции и объём пространства.</p></div>
+        <div class="tech-card" data-reveal style="--d:80ms"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 17l-5.5 2.8 1-6.3L3 8.9 9 8z"/></svg></div><h3>Без выезда на объект</h3><p>Экскурсия прямо в браузере — с телефона, планшета или компьютера, в любое время.</p></div>
+        <div class="tech-card" data-reveal style="--d:160ms"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v12H4z"/><path d="M2 20h20"/></svg></div><h3>Примерьте отделку</h3><p>Мы подготовим тур с вашими материалами и цветами, чтобы вы выбрали идеальный вариант.</p></div>
+      </div>
+      <div class="center" style="margin-top:40px" data-reveal>
+        <button class="btn" data-open-lead="3D-тур по моему проекту">Заказать 3D-тур по моему проекту
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <a class="btn btn--ghost" style="margin-left:10px" href="calculator.html">Рассчитать стоимость</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/includes.js"></script>
+<script src="assets/js/vendor/three.min.js"></script>
+<script src="assets/js/tour.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
