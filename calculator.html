@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="assets/css/styles.css" />
 <link rel="stylesheet" href="assets/css/sections.css" />
+<link rel="stylesheet" href="assets/css/premium.css" />
 </head>
 <body>
 <a href="#main" class="skip">Перейти к содержимому</a>
@@ -20,7 +21,7 @@
     <div class="container">
       <nav class="breadcrumb"><a href="index.html">Главная</a> / <span>Калькулятор</span></nav>
       <div class="eyebrow" data-reveal>Калькулятор стоимости</div>
-      <h1 class="h-1" data-reveal style="--d:80ms">Посчитайте свой дом за минуту</h1>
+      <h1 class="h-1" data-split>Посчитайте свой дом за минуту</h1>
       <p class="lead" style="max-width:660px;margin-top:20px" data-reveal style="--d:160ms">Прозрачный расчёт по простым формулам: базовая ставка на комплектацию плюс доплаты за опции. Меняйте параметры — цена, энергоэффективность и ипотечный платёж пересчитываются мгновенно. Результат можно скачать детальным КП в PDF.</p>
     </div>
   </section>
@@ -79,8 +80,8 @@
             <div><div style="font-weight:700;font-size:.9rem">Энергоэффективность</div><div style="font-size:.82rem;color:var(--sage-200)" data-out="energyKwh">110 кВт·ч/м²·год</div></div>
           </div>
           <div class="calc-mortgage" data-out="mortgage"></div>
-          <button class="btn btn--accent btn--block" data-download-kp>Скачать детальный расчёт (PDF)</button>
-          <button class="btn btn--ghost btn--block" style="margin-top:10px" data-open-lead="Точный расчёт от инженера">Получить точный расчёт бесплатно</button>
+          <button class="btn btn--accent btn--block" data-magnetic data-download-kp>Скачать детальный расчёт (PDF)</button>
+          <button class="btn btn--ghost btn--block" style="margin-top:10px" data-magnetic data-open-lead="Точный расчёт от инженера">Получить точный расчёт бесплатно</button>
           <p class="calc-note">Не нашли подходящий проект? <a href="#" data-open-lead="Отправить эскиз" style="color:var(--brass-2);text-decoration:underline">Отправьте свой эскиз</a>. Расчёт ориентировочный, не является публичной офертой.</p>
         </div>
       </div>
@@ -132,7 +133,7 @@
         <div class="faq-item"><button class="faq-q">Не нашёл подходящий проект — что делать?<span class="pm"></span></button><div class="faq-a"><div class="faq-a-inner">Отправьте свой эскиз или референс — архитектор подготовит индивидуальный проект и точный расчёт под ваш участок и бюджет.</div></div></div>
       </div>
       <div class="center" style="margin-top:36px" data-reveal>
-        <button class="btn" data-open-lead="Отправить эскиз">Отправить свой эскиз</button>
+        <button class="btn" data-magnetic data-open-lead="Отправить эскиз">Отправить свой эскиз</button>
       </div>
     </div>
   </section>
@@ -143,6 +144,7 @@
 <script src="assets/js/placeholders.js"></script>
 <script src="assets/js/calculator.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/premium.js"></script>
 <script>
   // build комплектации comparison table
   document.addEventListener("DOMContentLoaded", function () {

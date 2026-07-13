@@ -222,7 +222,7 @@
 .page-hero { padding-top: clamp(120px,15vh,170px); padding-bottom: clamp(30px,4vw,50px); position: relative; }
 .page-hero .breadcrumb { display: flex; gap: 8px; font-size: .82rem; color: var(--muted); margin-bottom: 22px; flex-wrap: wrap; }
 .page-hero .breadcrumb a:hover { color: var(--forest-700); }
-.page-hero h1 { max-width: 16ch; }
+.page-hero h1 { max-width: 24ch; text-wrap: balance; }
 
 /* ---------- Comparison table ---------- */
 .cmp-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); }
@@ -238,6 +238,13 @@
 .cmp-group td { background: var(--bone-2); font-weight: 700; text-align: left; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--forest-700); }
 .cmp-yes { color: var(--forest-600); }
 .cmp-no { color: var(--ink-35); }
+/* тёмная секция: читаемые строки таблицы */
+.dark .cmp-table td { color: var(--bone); }
+.dark .cmp-table td:first-child { color: var(--sage-200); }
+.dark .cmp-yes { color: var(--brass-2); }
+.dark .cmp-no { color: rgba(245,242,234,.35); }
+.dark .cmp-table-wrap { background: var(--forest-700); }
+.dark .cmp-group td { background: rgba(245,242,234,.08); color: var(--brass-2); }
 
 /* ---------- Project detail ---------- */
 .pd-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px,3vw,48px); align-items: start; }

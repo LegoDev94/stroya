@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="assets/css/styles.css" />
 <link rel="stylesheet" href="assets/css/sections.css" />
+<link rel="stylesheet" href="assets/css/premium.css" />
 </head>
 <body>
 <a href="#main" class="skip">Перейти к содержимому</a>
@@ -22,7 +23,7 @@
     <div class="container">
       <nav class="breadcrumb"><a href="index.html">Главная</a> / <span>Блог</span></nav>
       <div class="eyebrow" data-reveal>Блог и документация</div>
-      <h1 class="h-1" data-reveal style="--d:80ms">Полезное о строительстве <span class="italic-serif">каркасных</span> домов</h1>
+      <h1 class="h-1" data-split>Полезное о строительстве <span class="italic-serif">каркасных</span> домов</h1>
       <p class="lead" style="max-width:680px;margin-top:20px" data-reveal>Документация, технология, финансы и живые видеообзоры со стройки. Собрали то, что помогает принять взвешенное решение и проверить подрядчика — без маркетинга и мелкого шрифта.</p>
     </div>
   </section>
@@ -45,7 +46,7 @@
       <!-- featured / lead article -->
       <a class="card" href="blog.html" data-cat="doc" data-reveal style="display:block;text-decoration:none;color:inherit;margin-bottom:clamp(24px,3vw,40px)">
         <div class="pd-hero" style="align-items:stretch;gap:0">
-          <div class="bcard__media" style="aspect-ratio:16/11;min-height:280px">
+          <div class="bcard__media" style="min-height:280px;height:100%;overflow:hidden;aspect-ratio:auto">
             <div class="ph" data-scene="feat-dogovor-smeta" data-house="barn"></div>
           </div>
           <div style="padding:clamp(26px,3.5vw,52px);display:flex;flex-direction:column;justify-content:center">
@@ -150,7 +151,7 @@
       <p class="lead" data-blog-empty hidden style="text-align:center;margin-top:40px;color:var(--muted)">В этой рубрике материалы скоро появятся. Загляните в другие категории или подпишитесь на Telegram-канал.</p>
 
       <div class="center" style="margin-top:clamp(36px,4vw,52px)" data-reveal>
-        <button class="btn btn--ghost" data-open-lead="Пример договора и сметы">Получить пример договора и сметы в PDF
+        <button class="btn btn--ghost" data-magnetic data-open-lead="Пример договора и сметы">Получить пример договора и сметы в PDF
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
       </div>
@@ -168,7 +169,7 @@
             <p class="lead" style="color:var(--sage-200)">Этапы стройки, приёмки с тепловизором, честные разборы ошибок и новые проекты — всё это в нашем Telegram-канале. Смотрите, как строится дом, ещё до того, как решитесь начать свой.</p>
           </div>
           <div class="stack gap-md">
-            <a class="btn btn--accent btn--block" href="https://t.me/R2605" target="_blank" rel="noopener">Открыть Telegram-канал</a>
+            <a class="btn btn--accent btn--block" data-magnetic href="https://t.me/R2605" target="_blank" rel="noopener">Открыть Telegram-канал</a>
             <button class="btn btn--light btn--block" data-open-lead="Вопрос по строительству из блога">Задать вопрос менеджеру</button>
           </div>
         </div>
@@ -190,7 +191,7 @@
         <div class="faq-item"><button class="faq-q">Как часто выходят новые материалы?<span class="pm"></span></button><div class="faq-a"><div class="faq-a-inner">Обновляем блог по мере завершения объектов и появления новых вопросов от клиентов. Подпишитесь на Telegram, чтобы не пропускать свежие разборы, видеообзоры домов и примеры документации.</div></div></div>
       </div>
       <div class="center" style="margin-top:36px" data-reveal>
-        <button class="btn" data-open-lead="Консультация по строительству">Задать свой вопрос менеджеру</button>
+        <button class="btn" data-magnetic data-open-lead="Консультация по строительству">Задать свой вопрос менеджеру</button>
       </div>
     </div>
   </section>
@@ -201,6 +202,7 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/placeholders.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/premium.js"></script>
 <script>
   // Self-contained category filter for blog cards (data-cat) via chips (data-filter)
   (function () {

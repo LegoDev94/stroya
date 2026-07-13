@@ -68,7 +68,8 @@ window.CONFIG = {
   /* ---------- Count-up numbers ---------- */
   const nums = $$("[data-count]");
   if ("IntersectionObserver" in window && nums.length) {
-    const fmt = (n, dec) => n.toLocaleString("ru-RU", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    // числа до 10 000 (в т.ч. годы «2017») — без группировки разрядов
+    const fmt = (n, dec) => n.toLocaleString("ru-RU", { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: n >= 10000 });
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;

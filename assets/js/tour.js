@@ -17,11 +17,12 @@
 
   // Комнаты-точки (виды)
   const ROOMS = [
-    { id: "living",  name: "Гостиная",  pos: [-3.0, HOUSE.eye,  2.4], yaw: -0.35, pitch: -0.16 },
-    { id: "kitchen", name: "Кухня",     pos: [ 3.4, HOUSE.eye,  2.2], yaw:  2.5,  pitch: -0.15 },
-    { id: "dining",  name: "Столовая",  pos: [ 1.2, HOUSE.eye,  0.6], yaw:  1.2,  pitch: -0.16 },
-    { id: "bedroom", name: "Спальня",   pos: [-3.4, HOUSE.eye, -2.4], yaw:  0.3,  pitch: -0.14 },
-    { id: "terrace", name: "Терраса",   pos: [ 0.0, HOUSE.eye,  5.6], yaw:  Math.PI, pitch: -0.08 }
+    // yaw: 0 = смотрим на панорамное остекление (+z), π = на дальнюю стену (−z)
+    { id: "living",  name: "Гостиная",  pos: [ 2.6, HOUSE.eye,  2.9], yaw: -2.25, pitch: -0.12 },
+    { id: "kitchen", name: "Кухня",     pos: [ 0.8, HOUSE.eye,  1.6], yaw:  2.05, pitch: -0.14 },
+    { id: "dining",  name: "Столовая",  pos: [ 3.2, HOUSE.eye,  2.6], yaw: -2.75, pitch: -0.15 },
+    { id: "bedroom", name: "Спальня",   pos: [-0.9, HOUSE.eye, -2.6], yaw: -1.35, pitch: -0.12 },
+    { id: "terrace", name: "Терраса",   pos: [ 0.0, HOUSE.eye,  6.4], yaw:  Math.PI, pitch: -0.06 }
   ];
 
   /* ---------- Renderer / scene / camera ---------- */

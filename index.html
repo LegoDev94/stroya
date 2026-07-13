@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="assets/css/styles.css" />
 <link rel="stylesheet" href="assets/css/sections.css" />
+<link rel="stylesheet" href="assets/css/premium.css" />
 
 <script type="application/ld+json">
 {
@@ -89,42 +90,54 @@
 
 <main id="main">
 
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <div class="eyebrow hero-eyebrow" data-reveal>Каркасные дома под ключ · Московская область</div>
-      <h1 class="h-hero" data-reveal style="--d:80ms">Дом, в котором <span class="italic-serif">хочется</span> жить</h1>
-      <p class="lead hero-lead" data-reveal style="--d:160ms">Современные энергоэффективные каркасные дома для загородной жизни в МО. С паспортом качества, фиксированной ценой и сроком, зафиксированным в договоре.</p>
-      <div class="hero-cta" data-reveal style="--d:240ms">
-        <a class="btn" href="catalog.html">Подобрать дом
+<!-- ================= HERO X · интерактивный 3D ================= -->
+<section class="hx" id="hero">
+  <div class="hx-canvas-wrap" aria-hidden="true"></div>
+  <div class="hx-fade" aria-hidden="true"></div>
+
+  <div class="container hx-inner">
+    <div class="hx-copy">
+      <div class="eyebrow hx-eyebrow" data-reveal>Каркасные дома под ключ · Московская область</div>
+      <h1 class="hx-title" data-split>Дом, в котором <span class="italic-serif">хочется</span> жить</h1>
+      <p class="lead hx-lead" data-reveal style="--d:500ms">Современные энергоэффективные каркасные дома для загородной жизни в МО. Паспорт качества, фиксированная цена и срок — в договоре.</p>
+      <div class="hx-cta" data-reveal style="--d:650ms">
+        <a class="btn" href="catalog.html" data-magnetic>Подобрать дом
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn--ghost" href="calculator.html">Рассчитать стоимость</a>
-        <a class="btn btn--ghost" href="tour.html">3D-экскурсия
+        <a class="btn btn--ghost" href="calculator.html" data-magnetic>Рассчитать стоимость</a>
+        <a class="btn btn--ghost" href="tour.html" data-magnetic>3D-экскурсия
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>
         </a>
       </div>
-      <ul class="hero-trust" data-reveal style="--d:320ms">
+      <ul class="hx-trust" data-reveal style="--d:800ms">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5z"/><path d="M9 12l2 2 4-4"/></svg>Паспорт качества</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Сдаём в срок</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M7 7h7a3 3 0 0 1 0 6H8"/></svg>Фиксированная цена без доплат</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg>Индивидуальное проектирование</li>
       </ul>
+      <div class="hx-hint"><span class="pulse"></span>Дом живой — переключите день и ночь</div>
     </div>
+  </div>
 
-    <div class="hero-visual" data-reveal="scale" style="--d:200ms">
-      <div class="hero-frame">
-        <div class="ph" data-scene="hero-main" data-house="barn" data-label="Ваш дом"></div>
-      </div>
-      <div class="hero-float hero-float--price" data-reveal style="--d:600ms">
-        <div class="l">Дома от</div>
-        <div class="p">1,29 млн ₽</div>
-      </div>
-      <div class="hero-float hero-float--badge" data-reveal style="--d:720ms">
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h8l-1 8 10-12h-8z"/></svg></div>
-        <div><div class="t">Класс A/B</div><div class="s">энергоэффективность</div></div>
-      </div>
+  <div class="hx-float hx-float--price">
+    <div class="l">Дома от</div>
+    <div class="p">1,29 млн ₽</div>
+  </div>
+  <div class="hx-float hx-float--eco">
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h8l-1 8 10-12h-8z"/></svg></div>
+    <div><div class="t">Класс A/B</div><div class="s">энергоэффективность</div></div>
+  </div>
+  <button class="hx-daynight" id="hx-daynight" aria-label="Переключить день и ночь">
+    <span class="dn-track"><span class="dn-knob"></span></span>
+    <span class="dn-label">День</span>
+  </button>
+
+  <div class="hx-stats">
+    <div class="container hx-stats-grid">
+      <div class="hx-stat"><div class="n">с <span data-count="2017">2017</span></div><div class="l">года на рынке</div></div>
+      <div class="hx-stat"><div class="n"><span data-count="180">0</span><span class="acc">+</span></div><div class="l">домов построено</div></div>
+      <div class="hx-stat"><div class="n"><span data-count="40">0</span><span class="acc">+</span></div><div class="l">готовых проектов</div></div>
+      <div class="hx-stat"><div class="n"><span data-count="5">0</span> <span class="acc">лет</span></div><div class="l">гарантия на дом</div></div>
+      <div class="hx-scrollcue"><span>Листайте</span><span class="line"></span></div>
     </div>
   </div>
 </section>
@@ -157,7 +170,7 @@
     <div class="split-head">
       <div class="section-head" style="margin-bottom:0">
         <div class="eyebrow" data-reveal>Каталог проектов</div>
-        <h2 class="h-1" data-reveal style="--d:80ms">Найдите свой дом</h2>
+        <h2 class="h-1" data-split>Найдите свой дом</h2>
         <p class="lead" data-reveal style="--d:160ms">Более 40 готовых проектов от 30 до 170 м². Каждый можно адаптировать под ваш участок и стиль жизни. Также строим дома для коттеджных посёлков, глэмпингов и других видов бизнеса.</p>
       </div>
       <a class="btn btn--ghost" href="catalog.html" data-reveal style="--d:200ms">Весь каталог
@@ -187,7 +200,7 @@
           <h2 class="h-2" style="color:var(--bone);margin:18px 0 14px">Пройдите <span class="italic-serif" style="color:var(--brass-2)">3D-экскурсию</span> по дому</h2>
           <p class="lead" style="color:var(--sage-200);max-width:42ch">Прогуляйтесь по комнатам онлайн — гостиная, кухня, спальня, терраса. Оцените планировку и объём пространства до начала строительства, прямо в браузере.</p>
           <div class="row wrap gap-md" style="margin-top:28px">
-            <a class="btn btn--accent" href="tour.html">Открыть 3D-тур
+            <a class="btn btn--accent" href="tour.html" data-magnetic>Открыть 3D-тур
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>
             </a>
             <a class="link-arrow" href="catalog.html" style="color:var(--brass-2);border-color:rgba(255,255,255,.3)">Выбрать проект
@@ -212,7 +225,7 @@
   <div class="container">
     <div class="section-head center" data-reveal>
       <div class="eyebrow eyebrow--center">Калькулятор стоимости</div>
-      <h2 class="h-1" style="margin-top:18px">Посчитайте свой дом за минуту</h2>
+      <h2 class="h-1" style="margin-top:18px" data-split>Посчитайте свой дом за минуту</h2>
       <p class="lead" style="max-width:640px;margin:20px auto 0">Прозрачный расчёт: комплектация, опции, энергоэффективность и логистика. Результат можно скачать детальным КП в PDF.</p>
     </div>
 
@@ -312,7 +325,7 @@
   <div class="container">
     <div class="section-head" data-reveal>
       <div class="eyebrow">Технология №1 в частном домостроении</div>
-      <h2 class="h-1" style="margin-top:18px">Каркас — быстро, тепло, надолго</h2>
+      <h2 class="h-1" style="margin-top:18px" data-split>Каркас — быстро, тепло, надолго</h2>
       <p class="lead" style="margin-top:20px">Строим по канадско-скандинавской каркасной технологии на сухом пиломатериале камерной сушки. Всесезонно, с контролем каждого этапа.</p>
     </div>
 
@@ -320,7 +333,7 @@
       <div class="tech-grid" style="grid-template-columns:1fr 1fr" data-reveal>
         <div class="tech-card">
           <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2L3 14h8l-1 8 10-12h-8z"/></svg></div>
-          <h3>Скорость</h3><p>Дом под тёплый контур — за 3–4 недели. Всесезонное строительство без «мокрых» процессов.</p>
+          <h3>Скорость</h3><p>Дом под тёплый контур — за <span style="white-space:nowrap">3–4 недели</span>. Всесезонное строительство без «мокрых» процессов.</p>
         </div>
         <div class="tech-card">
           <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3s7 4 7 10a7 7 0 0 1-14 0c0-6 7-10 7-10z"/></svg></div>
@@ -357,7 +370,7 @@
 <section class="section section--tight" id="why-us" style="background:var(--bone-2)">
   <div class="container">
     <div class="stats-band" style="margin-bottom:clamp(40px,5vw,64px)">
-      <div class="pill-stat" data-reveal><div class="n"><span data-count="2017" data-suffix="">2017</span></div><div class="l">на рынке с года</div></div>
+      <div class="pill-stat" data-reveal><div class="n"><span data-count="2017" data-suffix="">2017</span></div><div class="l">год основания компании</div></div>
       <div class="pill-stat" data-reveal style="--d:80ms"><div class="n"><span data-count="180" data-suffix="+">0</span></div><div class="l">домов построено</div></div>
       <div class="pill-stat" data-reveal style="--d:160ms"><div class="n"><span data-count="40" data-suffix="+">0</span></div><div class="l">готовых проектов</div></div>
       <div class="pill-stat" data-reveal style="--d:240ms"><div class="n"><span data-count="5" data-suffix=" лет">0</span></div><div class="l">гарантия на дом</div></div>
@@ -366,7 +379,7 @@
     <div class="split-head">
       <div class="section-head" style="margin-bottom:0">
         <div class="eyebrow" data-reveal>Почему выбирают нас</div>
-        <h2 class="h-1" data-reveal style="--d:80ms">Паспорт качества на каждый дом</h2>
+        <h2 class="h-1" data-split>Паспорт качества на каждый дом</h2>
         <p class="lead" data-reveal style="--d:160ms">Прозрачное ценообразование без допплат и полный контроль стройки. Вы видите каждый этап — от акта скрытых работ до регистрации в Росреестре.</p>
       </div>
       <a class="btn btn--ghost" href="why-us.html" data-reveal style="--d:200ms">Все гарантии</a>
@@ -388,7 +401,7 @@
   <div class="container">
     <div class="section-head center" data-reveal>
       <div class="eyebrow eyebrow--center">Как мы работаем</div>
-      <h2 class="h-1" style="margin-top:18px">Путь от заявки до новоселья</h2>
+      <h2 class="h-1" style="margin-top:18px" data-split>Путь от заявки до новоселья</h2>
     </div>
     <div class="steps card" style="border-radius:var(--radius-lg);overflow:hidden" data-reveal>
       <div class="step"><h4>Заявка и подбор</h4><p>Обсуждаем участок, бюджет и стиль. Подбираем проект или проектируем индивидуально.</p></div>
@@ -397,7 +410,7 @@
       <div class="step"><h4>Сдача и гарантия</h4><p>Приёмка, регистрация в Росреестре, гарантийная книга и сопровождение.</p></div>
     </div>
     <div class="center" style="margin-top:36px" data-reveal>
-      <button class="btn" data-open-lead="Записаться на экскурсию">Записаться на экскурсию по стройкам
+      <button class="btn" data-magnetic data-open-lead="Записаться на экскурсию">Записаться на экскурсию по стройкам
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
     </div>
@@ -410,7 +423,7 @@
     <div class="split-head">
       <div>
         <div class="eyebrow" style="color:var(--brass-2)" data-reveal>Бонус при заключении договора</div>
-        <h2 class="h-2" style="color:var(--bone);margin-top:14px" data-reveal style="--d:80ms">Выберите свой <span class="italic-serif" style="color:var(--brass-2)">подарок</span></h2>
+        <h2 class="h-2" style="color:var(--bone);margin-top:14px" data-split>Выберите свой <span class="italic-serif" style="color:var(--brass-2)">подарок</span></h2>
       </div>
     </div>
     <div class="gift-grid">
@@ -428,7 +441,7 @@
     <div class="split-head">
       <div class="section-head" style="margin-bottom:0">
         <div class="eyebrow" data-reveal>Отзывы</div>
-        <h2 class="h-1" data-reveal style="--d:80ms">Нам доверяют новоселье</h2>
+        <h2 class="h-1" data-split>Нам доверяют новоселье</h2>
       </div>
       <a class="chip" href="#" target="_blank" rel="noopener" data-reveal>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="#FC3F1D"><circle cx="12" cy="12" r="12"/></svg>
@@ -461,7 +474,7 @@
     <div class="split-head">
       <div class="section-head" style="margin-bottom:0">
         <div class="eyebrow" data-reveal>Блог и документация</div>
-        <h2 class="h-1" data-reveal style="--d:80ms">Полезное о строительстве</h2>
+        <h2 class="h-1" data-split>Полезное о строительстве</h2>
       </div>
       <a class="btn btn--ghost" href="blog.html" data-reveal style="--d:160ms">Все статьи</a>
     </div>
@@ -493,8 +506,8 @@
           <p class="lead" style="color:var(--sage-200)">Выберите комплектацию в калькуляторе — и получите готовое коммерческое предложение с ценой, энергоэффективностью и ипотечным платежом.</p>
         </div>
         <div class="stack gap-md">
-          <a class="btn btn--accent btn--block" href="calculator.html">Открыть калькулятор</a>
-          <button class="btn btn--light btn--block" data-open-lead="Отправить эскиз">Отправить свой эскиз</button>
+          <a class="btn btn--accent btn--block" href="calculator.html" data-magnetic>Открыть калькулятор</a>
+          <button class="btn btn--light btn--block" data-magnetic data-open-lead="Отправить эскиз">Отправить свой эскиз</button>
         </div>
       </div>
     </div>
@@ -506,10 +519,10 @@
   <div class="container contacts-grid">
     <div>
       <div class="eyebrow" data-reveal>Контакты</div>
-      <h2 class="h-1" style="margin:18px 0 10px" data-reveal style="--d:80ms">Давайте построим ваш дом</h2>
-      <p class="lead" data-reveal style="--d:140ms">Оставьте заявку — менеджер свяжется за 15 минут, ответит на вопросы и пришлёт подборку проектов под ваш бюджет.</p>
+      <h2 class="h-1" style="margin:18px 0 10px" data-split>Давайте построим ваш дом</h2>
+      <p class="lead" data-reveal>Оставьте заявку — менеджер свяжется за 15 минут, ответит на вопросы и пришлёт подборку проектов под ваш бюджет.</p>
 
-      <div style="margin-top:30px" data-reveal style="--d:200ms">
+      <div style="margin-top:30px" data-reveal>
         <div class="contact-item">
           <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
           <div><div class="k">Телефон</div><a class="v" data-phone href="tel:+79778687377">+7 977 868-73-77</a></div>
@@ -658,6 +671,9 @@
 <script src="assets/js/cards.js"></script>
 <script src="assets/js/calculator.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/premium.js"></script>
+<script src="assets/js/vendor/three.min.js"></script>
+<script src="assets/js/hero3d.js"></script>
 <script>
   // Featured projects on landing
   document.addEventListener("DOMContentLoaded", function () {

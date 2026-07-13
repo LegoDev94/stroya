@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="assets/css/styles.css" />
 <link rel="stylesheet" href="assets/css/sections.css" />
+<link rel="stylesheet" href="assets/css/premium.css" />
 </head>
 <body>
 <a href="#main" class="skip">Перейти к содержимому</a>
@@ -20,7 +21,7 @@
     <div class="container">
       <nav class="breadcrumb"><a href="index.html">Главная</a> / <span>Контакты</span></nav>
       <div class="eyebrow" data-reveal>Контакты</div>
-      <h1 class="h-1" data-reveal style="--d:80ms">Давайте построим ваш дом</h1>
+      <h1 class="h-1" data-split>Давайте построим ваш дом</h1>
       <p class="lead" style="max-width:640px;margin-top:20px" data-reveal style="--d:160ms">Оставьте заявку — менеджер свяжется за 15 минут, ответит на вопросы и пришлёт подборку проектов под ваш бюджет и участок.</p>
     </div>
   </section>
@@ -65,7 +66,7 @@
             <select class="select" name="topic"><option>Подобрать проект</option><option>Рассчитать стоимость</option><option>Экскурсия по стройкам</option><option>Ипотека / маткапитал</option><option>Индивидуальный проект / эскиз</option><option>Проект для бизнеса</option></select></div>
           <div class="field"><label>Комментарий (необязательно)</label><textarea class="input" name="comment" rows="3" placeholder="Участок, бюджет, пожелания"></textarea></div>
           <label class="checkbox"><input type="checkbox" name="consent" /> Согласен на обработку персональных данных согласно <a href="privacy.html" target="_blank" style="color:var(--forest-700);text-decoration:underline">политике конфиденциальности</a></label>
-          <button type="submit" class="btn btn--block">Отправить заявку</button>
+          <button type="submit" class="btn btn--block" data-magnetic>Отправить заявку</button>
         </form>
         <div class="form-success hidden">
           <div class="ok-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
@@ -81,5 +82,6 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/placeholders.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/premium.js"></script>
 </body>
 </html>

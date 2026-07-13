@@ -3,7 +3,7 @@
    ============================================================= */
 (function () {
   "use strict";
-  const money = (n) => n.toLocaleString("ru-RU") + " ₽";
+  const money = (n) => n.toLocaleString("ru-RU").replace(/\s/g, " ") + " ₽";
 
   const ICONS = {
     area: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 3v18"/></svg>',
@@ -37,7 +37,7 @@
           <div class="pcard__price">
             <div class="k">Стоимость</div>
             <div class="v">от ${money(p.priceFrom)}</div>
-            <div class="m">в ипотеку от ${p.monthlyFrom.toLocaleString("ru-RU")} ₽/мес</div>
+            <div class="m">в ипотеку от ${p.monthlyFrom.toLocaleString("ru-RU").replace(/\s/g, " ")} ₽/мес</div>
           </div>
           <span class="link-arrow">Проект
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>

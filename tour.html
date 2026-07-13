@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="assets/css/styles.css" />
 <link rel="stylesheet" href="assets/css/sections.css" />
+<link rel="stylesheet" href="assets/css/premium.css" />
 <style>
   #tour-wrap { position: relative; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg); background: #111; height: clamp(440px, 72vh, 780px); }
   #tour-stage { position: absolute; inset: 0; cursor: grab; }
@@ -18,7 +19,7 @@
   .tour-ui { position: absolute; inset: 0; pointer-events: none; }
   .tour-ui > * { pointer-events: auto; }
   #tour-rooms { position: absolute; left: 16px; top: 16px; display: flex; flex-wrap: wrap; gap: 8px; max-width: 70%; }
-  .tour-room { padding: .55em 1em; border-radius: 100px; background: rgba(14,35,24,.55); backdrop-filter: blur(8px); color: #fff; font-size: .82rem; font-weight: 600; border: 1px solid rgba(255,255,255,.16); transition: all .3s; }
+  .tour-room { padding: .55em 1em; border-radius: 100px; background: rgba(14,35,24,.78); backdrop-filter: blur(8px); color: #fff; font-size: .82rem; font-weight: 600; border: 1px solid rgba(255,255,255,.16); transition: all .3s; }
   .tour-room:hover { background: rgba(180,137,76,.85); }
   .tour-room.active { background: var(--brass); color: #1c1206; border-color: transparent; }
   .tour-top-right { position: absolute; right: 16px; top: 16px; display: flex; gap: 8px; }
@@ -50,10 +51,10 @@
       <div class="row wrap gap-md" style="align-items:flex-end;justify-content:space-between">
         <div>
           <div class="eyebrow" data-reveal>Виртуальный тур · WebGL</div>
-          <h1 class="h-1" data-reveal style="--d:80ms">3D-экскурсия по дому</h1>
+          <h1 class="h-1" data-split>3D-экскурсия по дому</h1>
           <p class="lead" style="max-width:620px;margin-top:16px" data-reveal style="--d:160ms">Прогуляйтесь по дому онлайн, не выходя из дома. Осмотрите гостиную, кухню, спальню и террасу — оцените планировку и объём до начала стройки.</p>
         </div>
-        <a class="btn btn--ghost" href="catalog.html" data-reveal>Выбрать проект для тура</a>
+        <a class="btn btn--ghost" data-magnetic href="catalog.html" data-reveal>Выбрать проект для тура</a>
       </div>
     </div>
   </section>
@@ -94,7 +95,7 @@
         <div class="tech-card" data-reveal style="--d:160ms"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v12H4z"/><path d="M2 20h20"/></svg></div><h3>Примерьте отделку</h3><p>Мы подготовим тур с вашими материалами и цветами, чтобы вы выбрали идеальный вариант.</p></div>
       </div>
       <div class="center" style="margin-top:40px" data-reveal>
-        <button class="btn" data-open-lead="3D-тур по моему проекту">Заказать 3D-тур по моему проекту
+        <button class="btn" data-magnetic data-open-lead="3D-тур по моему проекту">Заказать 3D-тур по моему проекту
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
         <a class="btn btn--ghost" style="margin-left:10px" href="calculator.html">Рассчитать стоимость</a>
@@ -108,5 +109,6 @@
 <script src="assets/js/tour.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/premium.js"></script>
 </body>
 </html>

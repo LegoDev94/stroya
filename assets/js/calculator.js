@@ -28,8 +28,8 @@
 
     function energyClassOf(kwh) {
       if (kwh <= 50) return { c: "A", color: "#2FA36B" };
-      if (kwh <= 70) return { c: "B", color: "#7FB93D" };
-      if (kwh <= 90) return { c: "C", color: "#C9A063" };
+      if (kwh <= 72) return { c: "B", color: "#7FB93D" };
+      if (kwh <= 95) return { c: "C", color: "#C9A063" };
       return { c: "D", color: "#C77A3C" };
     }
 
